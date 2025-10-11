@@ -32,12 +32,10 @@ La structure suivante présente l’organisation des fichiers et répertoires du
 Prediction-du-Churn-Client-desabonnement-/
 
 │── data/                # Données CSV 
-│── src/                 # Code source principal
-│   └── pipeline.py      # Script du pipeline de Machine Learning
-│── main/                # Notebooks d’analyse exploratoire
-│   └── notebook.ipynb
-│── tests/               # Tests unitaires avec Pytest
-│   └── test_pipeline.py         
+│── pipeline.py/         # Script du pipeline de Machine Learning
+│── notebook.ipynb/      # Notebooks d’analyse exploratoire
+│── test_pipeline.py/    # Tests unitaires avec Pytest
+│   
 │── requirements.txt     # Liste des dépendances
 │── README.md            # Documentation du projet
 ```
