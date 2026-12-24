@@ -1,123 +1,38 @@
-# Prédiction du Churn Client
+# Prédiction du churn client
 
----
+Repérer les clients d'un opérateur télécom qui risquent de résilier, en comparant une régression logistique et un Random Forest sur 7 043 clients.
 
-## Objectif
+## Résultats
 
-Ce projet a pour but de développer un **pipeline de Machine Learning** pour prédire le **churn client** dans une entreprise de télécommunications.
+| Mesure sur le jeu de test | Régression logistique | Random Forest |
+|---|---|---|
+| Rappel | **0,836** | 0,483 |
+| F1 | **0,634** | 0,531 |
+| AUC | **0,854** | 0,810 |
+| Exactitude | 0,744 | **0,774** |
 
-Les objectifs principaux sont :
+![Courbes ROC des deux modèles](images/courbesROCComparatives.png)
 
-- Identifier les clients à risque de désabonnement.  
-- Préparer et analyser les données (EDA) pour mieux comprendre les facteurs influençant le churn.  
-- Entraîner et comparer plusieurs modèles supervisés : Logistic Regression et Random Forest.  
-- Évaluer les modèles avec des métriques clés : Accuracy, Recall, F1-score, ROC-AUC.  
+La régression logistique est retenue : elle retrouve environ 84 % des clients qui partent, contre 48 % pour le Random Forest, et ses coefficients se lisent facilement. En échange, elle signale à tort plus de clients fidèles, d'où une exactitude plus basse.
 
----
-
-## Gestion du projet
-
-Pour suivre une **approche professionnelle** de gestion de projet :
-
-- J’ai organisé mes tâches en utilisant **Jira**.  
-- J’ai créé plusieurs **branches sur GitHub** pour sauvegarder mes changements, notamment pour les **notebooks d’EDA** et les **tests unitaires avec Pytest**.  
-- La structure des fichiers a été pensée pour rester **claire et modulaire**.  
-
-
-## Structure du projet
-
-La structure suivante présente l’organisation des fichiers et répertoires du projet :  
+## Démarrage
 
 ```bash
-Prediction-du-Churn-Client-desabonnement-/
-
-│── data/                # Données CSV 
-│── pipeline.py/         # Script du pipeline de Machine Learning
-│── notebook.ipynb/      # Notebooks d’analyse exploratoire
-│── test_pipeline.py/    # Tests unitaires avec Pytest
-│   
-│── requirements.txt     # Liste des dépendances
-│── README.md            # Documentation du projet
+git clone https://github.com/manalfarouq/Prediction-du-Churn-Client.git
+cd Prediction-du-Churn-Client
+pip install -r requirements.txt jupyter
+jupyter notebook notebook.ipynb
 ```
 
+| Fichier | Contenu |
+|---|---|
+| `notebook.ipynb` | exploration, entraînement et comparaison |
+| `pipeline.py` | fonctions de préparation, d'évaluation et de tracé |
+| `data.csv` | données des clients |
+| `test_pipeline.py` | test des fonctions (`pytest`) |
 
+## Limites
 
-
----
-
-## Technologies utilisées
-
-- [Python](https://www.python.org/)  
-- [Pandas](https://pandas.pydata.org/)  
-- [NumPy](https://numpy.org/)  
-- [Matplotlib](https://matplotlib.org/) et [Seaborn](https://seaborn.pydata.org/) pour la visualisation  
-- [Scikit-learn](https://scikit-learn.org/stable/) pour le Machine Learning  
-- [Pytest](https://docs.pytest.org/) pour les tests unitaires  
-
----
-
-## Requirements
-
-Pour exécuter le projet, installez les bibliothèques nécessaires :
-
-- [x] `pandas`  
-- [x] `numpy`  
-- [x] `matplotlib`  
-- [x] `seaborn`  
-- [x] `scikit-learn`  
-- [x] `pytest`
-- [x] `imbalanced-learn`
-
-### Installer toutes les dépendances en une seule commande :
-
-- [x] `pip install -r requirements.txt`
-
----
-
-## Installation et exécution
-
-1. Cloner le dépôt :  
-   - [x] `git clone https://github.com/manalfarouq/Prediction-du-Churn-Client-desabonnement-.git`  
-
-2. Installer les dépendances :  
-   - [x] `pip install -r requirements.txt`
-
-3. Lancer le projet :  
-   - Notebooks pour l’EDA : `main/notebooks.ipynb`  
-   - Pipeline Machine Learning : `src/pipeline.py`
-
-4. Exécuter les tests unitaires :  
-   - [x] `pytest tests/ -v`
-
----
-
-## Visualisations
-
-- ROC Curve  
-- Distribution du churn
-
-<div align="center">
-  <img src="images/courbesROCComparatives.png" alt="ROC Curve" width="45%">  
-</div>
-
-## Choix du modèle
-
-Le choix du modèle final s’est basé sur la comparaison des **courbes ROC** et des valeurs d’**AUC (Area Under the Curve)** présentées ci-dessus.
-
-| Modèle                 | AUC  |
-|------------------------|------|
-| Logistic Regression    | 0.85 |
-| Random Forest          | 0.81 |
-
-La **Régression Logistique** a été retenue comme **modèle final** pour plusieurs raisons :
-
-- >**Meilleure performance globale :** Son AUC (0.85) est supérieur à celui du Random Forest (0.81), indiquant une meilleure capacité à distinguer les clients susceptibles de se désabonner.  
-- > **Interprétabilité :** La Régression Logistique permet une compréhension plus claire de l’influence de chaque variable sur le churn (poids des coefficients), ce qui facilite l’analyse métier.  
-- > **Efficacité computationnelle :** Elle est plus rapide à entraîner et à exécuter, particulièrement adaptée à des jeux de données de taille moyenne.  
-
-
-En revanche, le **Random Forest**, bien qu’efficace sur des ensembles complexes, a présenté une **légère perte de performance** (AUC = 0.81) et une **plus grande complexité** d’interprétation.  
-Il reste néanmoins utile pour des comparaisons ou des validations croisées dans un cadre d’ensemble (ensemble learning).
-
-Ainsi, le modèle **Logistic Regression** a été retenu pour la phase finale de déploiement et d’interprétation.
-
+- Les scores viennent d'un seul découpage entraînement et test.
+- Le seuil de décision reste celui par défaut ; il faudrait le choisir selon le coût d'une relance et celui d'un départ.
+- Un seul test automatisé, sans intégration continue.
